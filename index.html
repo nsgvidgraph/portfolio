@@ -181,8 +181,8 @@ footer .legal { flex-basis: 100%; display: grid; gap: 6px; padding-top: 16px; ma
 .close { border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 8px 18px; cursor: pointer; font-size: 14px; transition: background .2s, color .2s; flex-shrink: 0; }
 .close:hover { background: var(--ink); color: var(--paper); }
 .stage { background: #0f0f10; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 9; position: relative; }
-.stage.square { aspect-ratio: 1 / 1; max-height: 78vh; margin-inline: auto; }
-.stage.vertical { aspect-ratio: 9 / 16; max-height: 78vh; margin-inline: auto; }
+.stage.square { width: min(100%, 78vh); aspect-ratio: 1 / 1; margin-inline: auto; }
+.stage.vertical { width: min(100%, calc(78vh * 9 / 16)); aspect-ratio: 9 / 16; margin-inline: auto; }
 .stage video, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 .stage .empty { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; color: #bdbdb8; padding: 24px; font-size: 15px; }
 .stage .empty b { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
