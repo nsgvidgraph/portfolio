@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Игнат Беликов · Видеограф</title>
+<meta name="description" content="Портфолио видеографа Игната Беликова: автомобили, авторские ролики, хореография, мероприятия, Reels и обзоры.">
+<meta name="theme-color" content="#f1f1ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0f10'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e8351e'/%3E%3C/svg%3E">
+<style>
+/* Шрифты лежат на самом сайте (папка fonts), с серверов Google ничего не грузится */
+@font-face { font-family: "Unbounded"; src: url("fonts/Unbounded.woff") format("woff"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("fonts/Onest.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.woff") format("woff"); font-weight: 100 800; font-display: swap; }
+/* Палитра: холодная бумага, чернила, один акцент цвета индикатора записи (REC).
+   Типографика: Unbounded для заголовков, Onest для текста, JetBrains Mono для тайм-кодов.
+   Композиция: светлая сетка, четыре крупные обложки-раздела, раздел открывается как отдельная страница. */
+:root {
+  --paper: #f1f1ee;
+  --paper-2: #e6e6e1;
+  --ink: #0f0f10;
+  --ink-2: #5a5a5f;
+  --line: #d2d2cc;
+  --rec: #e8351e;
+  --f-display: "Unbounded", "Onest", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --gutter: clamp(16px, 4vw, 56px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+img, video { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+
+.wrap { padding-inline: var(--gutter); max-width: 1440px; margin-inline: auto; }
+
+/* ---------- Шапка ---------- */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--f-display); font-weight: 400; font-size: 14px; letter-spacing: .02em; }
+.rec { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); animation: blink 2.4s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.nav { display: flex; gap: clamp(14px, 3vw, 32px); font-size: 15px; }
+.nav a { text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.nav a:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ---------- Главная: заглавный блок ---------- */
+.hero { padding-block: clamp(40px, 8vw, 104px) clamp(32px, 5vw, 64px); }
+.tc-row { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; color: var(--ink-2); text-transform: uppercase; padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+.tc-row b { color: var(--ink); font-weight: 500; }
+.tc-row .rec-label { color: var(--rec); display: inline-flex; align-items: center; gap: 8px; }
+.tc-row .rec-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: clamp(28px, 5vw, 56px); }
+.hero h1 {
+  margin: 0; font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(1.9rem, 5.2vw, 4.4rem); line-height: 1.12; letter-spacing: -.02em;
+  max-width: 20ch; text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: var(--rec); }
+.hero-meta { display: grid; gap: 24px; max-width: 60ch; color: var(--ink-2); }
+.hero-meta p { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--ink); background: transparent; }
+
+/* ---------- Шоурил ---------- */
+.reel { padding-block: 8px clamp(48px, 7vw, 96px); }
+.reel .work .cover { aspect-ratio: 16 / 9; }
+.reel .work .play { width: 84px; height: 84px; margin: -42px 0 0 -42px; font-size: 22px; padding-left: 4px; }
+.reel-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; flex-wrap: wrap; }
+.reel .chips { padding-top: 16px; }
+.reel-cap h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(1.1rem, 2vw, 1.5rem); letter-spacing: -.01em; }
+.reel-cap span { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; color: var(--ink-2); text-transform: uppercase; }
+
+/* ---------- Заголовки секций ---------- */
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: clamp(24px, 3vw, 40px); }
+.sec-head h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(1.2rem, 2.2vw, 1.7rem); letter-spacing: -.01em; }
+.sec-head span { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- Разделы-категории ---------- */
+.cats { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 3vw, 44px) clamp(16px, 2vw, 28px); }
+@media (min-width: 760px) { .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cat { display: block; text-decoration: none; }
+.cover {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 4px;
+  background: var(--tone, var(--paper-2));
+}
+.cover > img, .cover > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.cat:hover .cover > img, .cat:hover .cover > video { transform: scale(1.035); }
+/* рамка видоискателя */
+.cover::before, .cover::after { content: ""; position: absolute; width: 22px; height: 22px; border: 1.5px solid #fff; mix-blend-mode: difference; pointer-events: none; z-index: 2; }
+.cover::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.cover::after { right: 14px; bottom: 14px; border-left: 0; border-top: 0; }
+.cover .vf { position: absolute; z-index: 2; font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #fff; mix-blend-mode: difference; }
+.cover .vf.tl { top: 14px; right: 16px; }
+.cover .vf.bl { bottom: 14px; left: 16px; }
+.cover .ph { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(15,15,16,.4); }
+.cover .go {
+  position: absolute; z-index: 3; right: 16px; top: 44px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 18px;
+  transform: translate(8px, -8px); opacity: 0; transition: opacity .25s, transform .25s;
+}
+.cat:hover .go, .cat:focus-visible .go { opacity: 1; transform: none; }
+.cat-info { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: baseline; padding-top: 16px; }
+.cat-info .n { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
+.cat-info h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(1.1rem, 1.8vw, 1.45rem); letter-spacing: -.01em; }
+.cat-info .count { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.cat-info p { grid-column: 2 / -1; margin: 0; color: var(--ink-2); font-size: 15px; max-width: 46ch; }
+
+/* ---------- Обо мне ---------- */
+.about { display: grid; gap: 32px; }
+.about p { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 40ch; text-wrap: pretty; }
+.facts { display: grid; gap: 0; border-top: 1px solid var(--line); align-content: start; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts dt { color: var(--ink-2); }
+.facts dd { margin: 0; text-align: right; }
+.facts { margin: 0; }
+@media (min-width: 900px) { .about { grid-template-columns: 1.3fr 1fr; gap: 64px; } }
+
+/* ---------- Контакты ---------- */
+.contacts { padding-block: clamp(56px, 8vw, 120px) clamp(40px, 6vw, 72px); }
+.contacts h2 { margin: 0 0 clamp(24px, 4vw, 48px); font-family: var(--f-display); font-weight: 300; font-size: clamp(1.8rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -.02em; max-width: 16ch; text-wrap: balance; }
+.clinks { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.clinks a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .25s; }
+.clinks a:hover { padding-inline: 12px; }
+.clinks .l { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.clinks .v { font-family: var(--f-display); font-weight: 300; font-size: clamp(1rem, 2.2vw, 1.6rem); overflow-wrap: anywhere; text-align: right; }
+footer { border-top: 1px solid var(--line); padding-block: 24px; font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); letter-spacing: .04em; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .legal { flex-basis: 100%; display: grid; gap: 6px; padding-top: 16px; margin-top: 8px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.5; letter-spacing: .02em; }
+
+/* ---------- Страница раздела ---------- */
+.section-page { padding-block: clamp(28px, 4vw, 56px) clamp(48px, 7vw, 96px); }
+.back { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); padding: 6px 0; }
+.back:hover { color: var(--ink); }
+.sp-head { display: grid; gap: 16px; padding-block: 28px clamp(24px, 4vw, 48px); border-bottom: 1px solid var(--ink); margin-bottom: clamp(24px, 3vw, 40px); }
+.sp-head .n { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); letter-spacing: .06em; }
+.sp-head h1 { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(2rem, 6vw, 4.6rem); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.sp-head p { margin: 0; color: var(--ink-2); max-width: 56ch; }
+.grid { display: grid; gap: clamp(24px, 3vw, 40px) clamp(14px, 2vw, 24px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.sub { margin: 36px 0 16px; font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.sub:first-of-type { margin-top: 0; }
+.grid.single { grid-template-columns: minmax(0, 1fr); max-width: 960px; }
+.grid.vertical { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.work { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: block; width: 100%; align-self: start; }
+.work .cover { aspect-ratio: 16 / 9; }
+.grid.vertical .work .cover { aspect-ratio: 9 / 16; }
+.work .play {
+  position: absolute; z-index: 3; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+  background: var(--paper); color: var(--ink); display: grid; place-items: center; font-size: 16px; padding-left: 3px;
+  transition: transform .25s, background .25s, color .25s;
+}
+.work:hover .play { transform: scale(1.1); background: var(--rec); color: #fff; }
+.work:hover .cover > img, .work:hover .cover > video { transform: scale(1.035); }
+.work h3 { margin: 14px 0 2px; font-family: var(--f-body); font-weight: 500; font-size: 16px; }
+.work .meta { font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; color: var(--ink-2); text-transform: uppercase; }
+
+/* ---------- Плеер ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(241, 241, 238, .96); padding: clamp(12px, 3vw, 40px); overflow-y: auto; }
+.modal.open { display: block; }
+.modal-in { max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
+.modal-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.modal-bar h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(1rem, 2vw, 1.3rem); }
+.modal-bar small { display: block; font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; margin-top: 4px; }
+.close { border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 8px 18px; cursor: pointer; font-size: 14px; transition: background .2s, color .2s; flex-shrink: 0; }
+.close:hover { background: var(--ink); color: var(--paper); }
+.stage { background: #0f0f10; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 9; position: relative; }
+.stage.square { aspect-ratio: 1 / 1; max-height: 78vh; margin-inline: auto; }
+.stage.vertical { aspect-ratio: 9 / 16; max-height: 78vh; margin-inline: auto; }
+.stage video, .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.stage .empty { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; color: #bdbdb8; padding: 24px; font-size: 15px; }
+.stage .empty b { font-family: var(--f-mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.modal-links { font-size: 14px; color: var(--ink-2); }
+.modal-links a { color: var(--ink); }
+
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rec { animation: none; }
+  * { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" id="logo"><span class="rec" aria-hidden="true"></span><span id="siteName"></span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#works">Работы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ГЛАВНАЯ -->
+  <div id="home">
+    <section class="hero wrap">
+      <div class="tc-row" aria-hidden="true">
+        <span class="rec-label">REC</span>
+        <span>TC <b id="tc">00:00:00:00</b></span>
+        <span>25 fps</span>
+        <span>16:9 / 9:16</span>
+      </div>
+      <div class="hero-grid">
+        <h1 id="heroTitle"></h1>
+      </div>
+    </section>
+
+    <section class="wrap reel" id="reel" style="scroll-margin-top: 80px;">
+      <button class="work" id="reelBtn" type="button" aria-label="Смотреть шоурил"></button>
+      <div class="reel-cap"><h2 id="reelTitle"></h2><span id="reelMeta"></span></div>
+      <div class="chips" id="heroChips"></div>
+    </section>
+
+    <section class="wrap" id="works" style="padding-block: 24px clamp(56px, 8vw, 112px); scroll-margin-top: 80px;">
+      <div class="sec-head"><h2>Работы</h2><span id="worksCount"></span></div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section class="wrap" id="about" style="padding-bottom: clamp(56px, 8vw, 112px); scroll-margin-top: 80px;">
+      <div class="sec-head"><h2>Обо мне</h2><span>01 / человек за камерой</span></div>
+      <div class="about">
+        <p id="aboutText"></p>
+        <dl class="facts" id="facts"></dl>
+      </div>
+    </section>
+
+    <section class="contacts wrap" id="contacts" style="scroll-margin-top: 60px;">
+      <h2 id="contactTitle"></h2>
+      <div class="clinks" id="clinks"></div>
+    </section>
+  </div>
+
+  <!-- СТРАНИЦА РАЗДЕЛА -->
+  <div id="sectionPage" class="section-page wrap" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap"><span id="footName"></span><span id="year"></span>
+    <div class="legal"><span id="footLegal"></span><span>* Meta Platforms Inc. признана экстремистской организацией, её деятельность на территории РФ запрещена.</span></div>
+  </div>
+</footer>
+
+<!-- ПЛЕЕР -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-in">
+    <div class="modal-bar">
+      <div><h3 id="mTitle"></h3><small id="mMeta"></small></div>
+      <button class="close" id="mClose" type="button">Закрыть</button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="modal-links" id="mLinks"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ВСЁ СОДЕРЖИМОЕ САЙТА ЗДЕСЬ. Меняйте тексты, добавляйте работы.
+
+   Для каждой работы можно указать:
+     rutube:  "https://rutube.ru/video/private/…/?p=…"   ссылка на видео в Rutube (можно скопировать из адресной строки)
+     youtube: "dQw4w9WgXcQ"           ID ролика на YouTube
+     embed:   "https://vk.ru/video_ext.php?oid=...&id=...&hash=..."   адрес из кода вставки (VK Видео и др.)
+     poster:  "covers/auto33.jpg"       обложка работы (кадр из видео, jpg)
+   Для раздела: cover (картинка-обложка) и preview (короткий mp4 для эффекта при наведении).
+   ===================================================================== */
+const SITE = {
+  /* Шоурил на главной. Укажите rutube (ссылку на видео) или youtube (ID ролика) и обложку poster.
+     Видео не запускается само: сначала нажимают на обложку, потом на кнопку воспроизведения в плеере. */
+  showreel: { title: "Шоурил 2026", meta: "Лучшие работы", file: null, rutube: "https://rutube.ru/video/private/5f4363ab0dfbf901876c8eff4cc67b35/?p=aqWQ3S6AzS8uJ7j8S_D4VA", youtube: null, poster: "covers/showreel.jpg" },
+  name: "Игнат Беликов",
+  role: "Видеограф",
+  title: "Снимаю видео, которое хочется <em>досмотреть</em> до конца",
+  text: "Снимаю автомобили, авторские ролики, хореографию, мероприятия, Reels, влоги и обзоры. Один оператор и монтажёр: от идеи до готового видео.",
+  chips: ["Съёмка", "Монтаж", "Цветокоррекция", "Звук"],
+  about: "Я снимаю и монтирую видео для людей и компаний, которым важно выглядеть достойно в кадре. Работаю в абсолютно разных сферах и всегда с удовольствием пробую что-то новое.",
+  facts: [
+    ["Город", "Барнаул"],
+    ["Опыт", "7 лет"],
+    ["Камера", "Sony ZV-E10 II"],
+    ["Монтаж", "DaVinci Resolve"]
+  ],
+  // Данные исполнителя в подвале (необязательно). Пусто — строка не показывается
+  legal: { status: "", inn: "" },
+  contactTitle: "Расскажите о задаче, подберём формат",
+  contacts: [
+    { label: "Telegram", text: "@nsg326", href: "https://t.me/nsg326" },
+    { label: "Instagram*", text: "@nsgvidgraph", href: "https://instagram.com/nsgvidgraph" },
+    { label: "Почта", text: "nsgvidgraph@mail.ru", href: "mailto:nsgvidgraph@mail.ru" }
+  ]
+};
+
+const CATEGORIES = [
+  {
+    id: "auto", title: "Автомобили", ratio: "16:9 + 9:16", tone: "linear-gradient(135deg,#dadee1,#b7bfc6)",
+    blurb: "Автомобили, мойки и детейлинг-студии. Блики, линии кузова, процесс до и после.",
+    cover: "covers/cat-auto.jpg", preview: null,
+    items: [
+      { title: "Mercedes AMG GT Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/c72a7bf10c1c4adbd5baaa4e2a31ac06/?p=vFE1Z8UWzLKH2JMaV2jLnQ", poster: "covers/autoGT.jpg" },
+      { title: "Nissan Laurel C33 Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/d9f4d5f5f433a66855125411bd27d1e9/?p=6NFYmQN2G7Un1MsYlfLykQ", poster: "covers/auto33.jpg" },
+      { title: "Porsche 911 Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/c565d9e2bcbaf01bebca2138dd0c3494/?p=lC1mXucCwfdfXcXeDHxvQw", poster: "covers/auto911.jpg" },
+      { title: "Lamborghini Huracan EVO Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/3f3028303f3ccd80def0831042acd683/?p=gelGB3_FAqfIliln4dZ4Ew", poster: "covers/autolambo.jpg" },
+      { title: "Maserati в детейлинге", kind: "Вертикальное видео", rutube: "https://rutube.ru/video/private/f051c507a5a2af7183e425e5328cfaa3/?p=8U_QmlJeZP1fqeTHSqJPSg", poster: "covers/automaser.jpg", vertical: true },
+      { title: "Mustang съемка на выезде", kind: "Вертикальное видео", rutube: "https://rutube.ru/video/private/d27ca299766af3d1edf676ed18f903a6/?p=-MjDwAvRLwQ-x4zVBXC2Rg", poster: "covers/automust.jpg", vertical: true }
+    ]
+  },
+  {
+    id: "creative", title: "Авторские", ratio: "16:9", tone: "linear-gradient(135deg,#e3e1dc,#c8c5be)",
+    blurb: "Мои собственные идеи и визуальные эксперименты. Здесь главное картинка: свет, цвет, камера и монтаж.",
+    cover: "covers/cat-creative.jpg", preview: null,
+    items: [
+      { title: "Toyota Land Cruiser 80", kind: "Авторская работа", youtube: "tS8Crq1sJ2g", poster: "covers/yt-lc80.jpg" },
+      { title: "Встреча CARS&COFFEE", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/228a5ef4ac0e318bf333d3b1d0f49e37/?p=oO-wXWFa9MC2uuAxq_y7Dg", poster: "covers/avtor01.jpg", square: true },
+      { title: "«Жизнь сейчас»", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/6a70a962cc86fda7c127151fc969f060/?p=1M2rbDanzPUmcLISYRE20Q", poster: "covers/avtor02.jpg" },
+      { title: "BACKSTAGE съемок в ГИБДД", kind: "Backstage", rutube: "https://rutube.ru/video/private/8fd72d8c4418918bc87bda80e3a73fc1/?p=q9EEdLD6Dn0CxFaxeGg5og", poster: "covers/avtor03.jpg" },
+      { title: "«Летнее утро»", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/edd6637d396b196ff416131e4fbbf075/?p=ISZdx_QceYXj20_udpFcaw", poster: "covers/avtor04.jpg" }
+    ]
+  },
+  {
+    id: "dance", title: "Хореография", ratio: "16:9", tone: "linear-gradient(135deg,#e4dadb,#c9b8bb)",
+    blurb: "Танцы и хореография на камеру: движение, ритм и пластика в кадре.",
+    cover: "covers/cat-dance.jpg", preview: null,
+    items: [
+      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 1", rutube: "https://rutube.ru/video/private/81b6bb63b2f81bcf5b4f17e9767877d4/?p=p2gnNYKk872I3wx0iIvKsg", poster: "covers/choreo2.jpg" },
+      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 2", rutube: "https://rutube.ru/video/private/457e93c14ed92e70eb55bb82250d8802/?p=aZLsLmbOIIqZFpTR0quQaw", poster: "covers/choreo3.jpg" },
+      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 3", rutube: "https://rutube.ru/video/private/eee32514130db174bceb5730f18bba39/?p=9oUV8scQMdMWSO-XXwR2tw", poster: "covers/choreobw.jpg" }
+    ]
+  },
+  {
+    id: "events", title: "Мероприятия", ratio: "16:9 + 9:16", tone: "linear-gradient(135deg,#e1dde0,#c5bfc6)",
+    blurb: "Праздники, соревнования и другие события. Живые эмоции и аккуратный репортаж.",
+    cover: "covers/cat-events.jpg", preview: null,
+    items: [
+      { title: "Соревнования по пейнтболу", kind: "Соревнования", rutube: "https://rutube.ru/video/private/2d0ee08d0d4135f0532e032d12bb78eb/?p=4ho-BrwHrtZLE_VA4lOf_Q", poster: "covers/eventball.jpg" },
+      { title: "Соревнования по Time-Attack", kind: "Соревнования", rutube: "https://rutube.ru/video/private/ac6d2a1d72dfde930459dd4ad3957653/?p=ZpVdWthveR1iApg3VxTT5Q", poster: "covers/eventrace.jpg" },
+      { title: "Соревнования по картингу", kind: "Видео 1", rutube: "https://rutube.ru/video/private/008ce3b9b3f0edaa4e01f229afe14c73/?p=I04cw9N1NW7bdEdQDNw99A", poster: "covers/eventkart1.jpg", vertical: true },
+      { title: "Соревнования по картингу", kind: "Видео 2", rutube: "https://rutube.ru/video/private/e3a60d846064a732ca2ef1ce9481026f/?p=aef2MrkuGYOnDy2SjnGA_g", poster: "covers/eventkart2.jpg", vertical: true }
+    ]
+  },
+  {
+    id: "reels", title: "Соцсети / Reels", ratio: "9:16", tone: "linear-gradient(135deg,#d9e0da,#b7c3b9)",
+    blurb: "Вертикальные ролики для Instagram*, TikTok и Shorts. Быстрый ритм и крючок в первые секунды.",
+    cover: "covers/cat-reels.jpg", preview: null,
+    items: [
+      { title: "Audi A5 Обзор", kind: "Reels", rutube: "https://rutube.ru/video/private/3942aa2fd4aea4cfb1b3c3ef0599a24b/?p=D8BsR-Tgz1OUk6A48Q0OZQ", poster: "covers/reelsprof.jpg", vertical: true },
+      { title: "Разговорный рилс", kind: "Reels", rutube: "https://rutube.ru/video/private/5c21bce3e6cdee32e5007c76acb7af31/?p=eivM6FvFTnkJtMXkN85QvA", poster: "covers/reelsexport.jpg", vertical: true },
+      { title: "Разговорный рилс, продажа авто", kind: "Reels", rutube: "https://rutube.ru/video/private/b49ec511bd43c18b0b19f7d39a5b035f/?p=fI7EC7ON8kXKBISSVTvTJQ", poster: "covers/reelssale.jpg", vertical: true }
+    ]
+  },
+  {
+    id: "film", title: "Мини-фильм", ratio: "16:9", tone: "linear-gradient(135deg,#dcdce3,#bcbdca)",
+    blurb: "Короткометражная работа от идеи до финального монтажа.",
+    cover: null, preview: null,
+    items: [
+      { title: "Экспедиция на Плато Укок", kind: "Мини-фильм", youtube: "WvWSUsmEn8k", poster: "covers/yt-ukok.jpg" }
+    ]
+  },
+  {
+    id: "vlogs", hidden: true, /* раздел скрыт, пока нет видео: уберите hidden, чтобы показать */ title: "Влоги", ratio: "16:9", tone: "linear-gradient(135deg,#e2ded5,#c9c3b5)",
+    blurb: "Личные истории, поездки и жизнь за кадром.",
+    cover: null, preview: null,
+    items: [
+      { title: "Пример влога 01", kind: "Влог", year: "2025", youtube: null },
+      { title: "Пример влога 02", kind: "Влог", year: "2025", youtube: null },
+      { title: "Пример влога 03", kind: "Влог", year: "2024", youtube: null }
+    ]
+  },
+  {
+    id: "reviews", title: "Обзоры", ratio: "16:9", tone: "linear-gradient(135deg,#d8dfe0,#b6c3c6)",
+    blurb: "Профессиональные обзоры с углублением под формат YouTube.",
+    cover: null, preview: null,
+    items: [
+      { title: "Обзор на Zeekr 8X", kind: "Обзор", youtube: "Wf5PCE680gU", poster: "covers/yt-zeekr.jpg" },
+      { title: "Обзор на Changan A06", kind: "Обзор", youtube: "JjcR3fX9RfY", poster: "covers/yt-changan.jpg" }
+    ]
+  }
+];
+
+const SHOWN = CATEGORIES.filter(c => !c.hidden);
+
+/* ---------------------- Код сайта ---------------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const plural = (n, f) => { const a = n % 10, b = n % 100; return f[b > 10 && b < 20 ? 2 : a === 1 ? 0 : a > 1 && a < 5 ? 1 : 2]; };
+const pad = n => String(n).padStart(2, "0");
+
+/* Rutube: принимает любую ссылку на видео (в том числе private с ключом ?p=) или ID */
+function rutubeSrc(v) {
+  const id = (String(v).match(/[0-9a-f]{32}/i) || [])[0];
+  if (!id) return null;
+  const k = String(v).match(/[?&]p=([\w-]+)/);
+  return `https://rutube.ru/play/embed/${id}/${k ? "?p=" + k[1] : ""}`;
+}
+
+/* Обложка с YouTube: пробуем крупную, затем среднюю, иначе остаётся заглушка */
+const ytThumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+function coverFallback(img) {
+  if (img.src.includes("maxresdefault")) img.src = img.src.replace("maxresdefault", "hqdefault");
+  else img.remove();
+}
+function itemCover(it) { return it.poster || (it.youtube ? ytThumb(it.youtube) : null); }
+
+function coverHTML(c, opts = {}) {
+  const media = `<div class="ph">${opts.label || "Обложка"}</div>` +
+    (c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy" onerror="coverFallback(this)">` : "");
+  const frame = (!c.cover && c.frame) ? `<video src="${esc(c.frame)}#t=0.6" muted loop playsinline preload="metadata"></video>` : "";
+  const prev = c.preview ? `<video src="${esc(c.preview)}" muted loop playsinline preload="none"></video>` : "";
+  return `<div class="cover" style="--tone:${c.tone || "var(--paper-2)"}">${media}${frame}${prev}
+    ${opts.tl ? `<span class="vf tl">${opts.tl}</span>` : ""}${opts.bl ? `<span class="vf bl">${opts.bl}</span>` : ""}${opts.extra || ""}</div>`;
+}
+
+function renderHome() {
+  $("#siteName").textContent = SITE.name + " · " + SITE.role;
+  $("#footName").textContent = SITE.name + " — " + SITE.role.toLowerCase();
+  const legalLine = [SITE.legal.status, SITE.legal.inn ? "ИНН " + SITE.legal.inn : ""].filter(Boolean).join(", ");
+  $("#footLegal").textContent = legalLine ? SITE.name + ", " + legalLine : "";
+  $("#footLegal").hidden = !legalLine;
+  $("#year").textContent = "© " + new Date().getFullYear();
+  $("#heroTitle").innerHTML = SITE.title;
+  $("#heroChips").innerHTML = SITE.chips.map(t => `<span class="chip">${esc(t)}</span>`).join("");
+  $("#aboutText").textContent = SITE.about;
+  $("#facts").innerHTML = SITE.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  $("#contactTitle").textContent = SITE.contactTitle;
+  $("#clinks").innerHTML = SITE.contacts.map(c => `<a href="${esc(c.href)}"><span class="l">${esc(c.label)}</span><span class="v">${esc(c.text)}</span></a>`).join("");
+
+  const R = SITE.showreel;
+  $("#reelBtn").innerHTML = coverHTML({ cover: R.poster, preview: R.file, tone: "linear-gradient(135deg,#d6d6d2,#b4b4ae)" },
+    { label: "Шоурил 16:9", tl: "16:9", bl: "REEL", extra: '<span class="play" aria-hidden="true">▶</span>' });
+  $("#reelTitle").textContent = R.title;
+  $("#reelMeta").textContent = R.meta || "";
+  const rv = $("#reelBtn video");
+  if (rv) { rv.autoplay = true; rv.preload = "auto"; rv.play().catch(() => {}); }
+  $("#reelBtn").onclick = () => openPlayer({ title: "Главное", vertical: false }, { title: R.title, year: "", file: R.file, rutube: R.rutube, youtube: R.youtube, poster: R.poster }, $("#reelBtn"));
+
+  const total = SHOWN.reduce((s, c) => s + c.items.length, 0);
+  $("#worksCount").textContent = SHOWN.length + " " + plural(SHOWN.length, ["направление", "направления", "направлений"]) + " · " + total + " " + plural(total, ["работа", "работы", "работ"]);
+
+  $("#cats").innerHTML = SHOWN.map((c, i) => {
+    const n = c.items.length;
+    return `<a class="cat" href="#${c.id}" data-id="${c.id}">
+      ${coverHTML({ ...c, cover: c.cover || itemCover(c.items[0]), frame: c.frame || c.items[0].file }, { tl: c.ratio, bl: "CAM " + pad(i + 1), extra: '<span class="go" aria-hidden="true">↗</span>' })}
+      <div class="cat-info">
+        <span class="n">${pad(i + 1)}</span>
+        <h3>${esc(c.title)}</h3>
+        <span class="count">${n} ${plural(n, ["работа", "работы", "работ"])}</span>
+        <p>${esc(c.blurb)}</p>
+      </div></a>`;
+  }).join("");
+
+  // превью при наведении, если у раздела задан preview
+  document.querySelectorAll(".cat").forEach(a => {
+    const v = a.querySelector("video");
+    if (!v) return;
+    a.addEventListener("mouseenter", () => v.play().catch(() => {}));
+    a.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
+  });
+}
+
+function renderSection(c) {
+  const idx = SHOWN.indexOf(c) + 1;
+  const n = c.items.length;
+  const card = (it, i) => `
+    <button class="work" type="button" data-i="${i}" aria-label="Смотреть: ${esc(it.title)}">
+      ${coverHTML({ cover: itemCover(it), frame: it.file, tone: c.tone }, { label: "Обложка " + (it.vertical ? "9:16" : "16:9"), bl: pad(i + 1), extra: '<span class="play" aria-hidden="true">▶</span>' })}
+      <h3>${esc(it.title)}</h3>
+      <span class="meta">${esc(it.kind || "")}${it.year ? " · " + esc(it.year) : ""}</span>
+    </button>`;
+  const all = c.items.map((_, i) => i);
+  const hs = all.filter(i => !c.items[i].vertical);
+  const vs = all.filter(i => c.items[i].vertical);
+  const mixed = hs.length > 0 && vs.length > 0;
+  const block = (list, cls, label) => !list.length ? "" : `
+    ${mixed ? `<h2 class="sub">${label}</h2>` : ""}
+    <div class="grid ${cls} ${n === 1 ? "single" : ""}">${list.map(i => card(c.items[i], i)).join("")}</div>`;
+  $("#sectionPage").innerHTML = `
+    <a class="back" href="#works">← Все работы</a>
+    <div class="sp-head">
+      <span class="n">${pad(idx)} / ${pad(SHOWN.length)} · ${c.ratio}</span>
+      <h1>${esc(c.title)}</h1>
+      <p>${esc(c.blurb)} ${n > 1 ? "Сейчас в разделе: " + n + " " + plural(n, ["работа", "работы", "работ"]) + "." : ""}</p>
+    </div>
+    ${block(hs, "", "Горизонтальное видео · 16:9")}
+    ${block(vs, "vertical", "Вертикальное видео · 9:16")}`;
+  $("#sectionPage").querySelectorAll(".work").forEach(b =>
+    b.addEventListener("click", () => openPlayer(c, c.items[+b.dataset.i], b)));
+}
+
+/* ---- Плеер ---- */
+let lastFocus = null;
+function openPlayer(c, it, trigger) {
+  lastFocus = trigger;
+  $("#mTitle").textContent = it.title;
+  $("#mMeta").textContent = c.title + (it.year ? " · " + it.year : "");
+  const stage = $("#stage"), links = $("#mLinks");
+  stage.className = "stage" + ((it.vertical || c.vertical) ? " vertical" : "") + (it.square ? " square" : "");
+  links.innerHTML = "";
+  if (it.file) {
+    stage.innerHTML = `<video controls playsinline autoplay preload="metadata" ${it.poster ? `poster="${esc(it.poster)}"` : ""} src="${esc(it.file)}"></video>`;
+  } else if ((it.rutube && rutubeSrc(it.rutube)) || it.embed) {
+    const src = it.embed || rutubeSrc(it.rutube);
+    stage.innerHTML = `<iframe src="${esc(src)}" title="${esc(it.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>`;
+    if (it.youtube) links.innerHTML = `Есть и на YouTube: <a href="https://www.youtube.com/watch?v=${esc(it.youtube)}" target="_blank" rel="noopener">смотреть там</a>`;
+  } else if (it.youtube) {
+    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(it.youtube)}?rel=0&autoplay=1" title="${esc(it.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    links.innerHTML = `Не открывается? <a href="https://www.youtube.com/watch?v=${esc(it.youtube)}" target="_blank" rel="noopener">Смотреть на YouTube</a>`;
+  } else {
+    stage.innerHTML = `<div class="empty"><b>Здесь будет видео</b><span>Добавьте в эту работу ссылку на видео в поле rutube (или youtube).</span></div>`;
+  }
+  $("#modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#mClose").focus();
+}
+function closePlayer() {
+  $("#modal").classList.remove("open");
+  $("#stage").innerHTML = "";
+  document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+$("#mClose").addEventListener("click", closePlayer);
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closePlayer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#modal").classList.contains("open")) closePlayer(); });
+
+/* ---- Навигация по hash ---- */
+function route() {
+  const h = decodeURIComponent(location.hash.replace("#", ""));
+  const cat = SHOWN.find(c => c.id === h);
+  if (cat) {
+    renderSection(cat);
+    $("#home").hidden = true;
+    $("#sectionPage").hidden = false;
+    window.scrollTo(0, 0);
+    document.title = cat.title + " · " + SITE.name;
+  } else {
+    const wasSection = !$("#sectionPage").hidden;
+    $("#home").hidden = false;
+    $("#sectionPage").hidden = true;
+    document.title = SITE.name + " · " + SITE.role;
+    const target = h && h !== "top" ? document.getElementById(h) : null;
+    if (target) target.scrollIntoView();
+    else if (!wasSection || h === "top") window.scrollTo(0, 0);
+  }
+}
+window.addEventListener("hashchange", route);
+
+/* ---- Тайм-код в заглавном блоке ---- */
+(function () {
+  const el = $("#tc");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t0 = performance.now();
+  (function tick() {
+    const f = Math.floor((performance.now() - t0) / 40);
+    const fr = f % 25, s = Math.floor(f / 25) % 60, m = Math.floor(f / 1500) % 60, h = Math.floor(f / 90000);
+    el.textContent = `${pad(h)}:${pad(m)}:${pad(s)}:${pad(fr)}`;
+    requestAnimationFrame(tick);
+  })();
+})();
+
+renderHome();
+route();
+</script>
+</body>
+</html>
