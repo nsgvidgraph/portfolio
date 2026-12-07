@@ -286,7 +286,7 @@ footer .legal { flex-basis: 100%; display: grid; gap: 6px; padding-top: 16px; ma
 const SITE = {
   /* Шоурил на главной. Укажите rutube (ссылку на видео) или youtube (ID ролика) и обложку poster.
      Видео не запускается само: сначала нажимают на обложку, потом на кнопку воспроизведения в плеере. */
-  showreel: { title: "Шоурил 2026", meta: "Лучшие работы", file: null, rutube: "https://rutube.ru/video/private/5f4363ab0dfbf901876c8eff4cc67b35/?p=aqWQ3S6AzS8uJ7j8S_D4VA", youtube: null, poster: "covers/showreel.jpg" },
+  showreel: { title: "Шоурил 2026", meta: "Лучшие работы", file: "videos/showreel.mp4", rutube: "https://rutube.ru/video/private/5f4363ab0dfbf901876c8eff4cc67b35/?p=aqWQ3S6AzS8uJ7j8S_D4VA", youtube: null, poster: "covers/showreel.jpg" },
   name: "Игнат Беликов",
   role: "Видеограф",
   title: "Снимаю видео, которое хочется <em>досмотреть</em> до конца",
@@ -315,12 +315,12 @@ const CATEGORIES = [
     blurb: "Автомобили, мойки и детейлинг-студии. Блики, линии кузова, процесс до и после.",
     cover: "covers/cat-auto.jpg", preview: null,
     items: [
-      { title: "Mercedes AMG GT Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/c72a7bf10c1c4adbd5baaa4e2a31ac06/?p=vFE1Z8UWzLKH2JMaV2jLnQ", poster: "covers/autoGT.jpg" },
-      { title: "Nissan Laurel C33 Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/d9f4d5f5f433a66855125411bd27d1e9/?p=6NFYmQN2G7Un1MsYlfLykQ", poster: "covers/auto33.jpg" },
-      { title: "Porsche 911 Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/c565d9e2bcbaf01bebca2138dd0c3494/?p=lC1mXucCwfdfXcXeDHxvQw", poster: "covers/auto911.jpg" },
-      { title: "Lamborghini Huracan EVO Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/3f3028303f3ccd80def0831042acd683/?p=gelGB3_FAqfIliln4dZ4Ew", poster: "covers/autolambo.jpg" },
-      { title: "Maserati в детейлинге", kind: "Вертикальное видео", rutube: "https://rutube.ru/video/private/f051c507a5a2af7183e425e5328cfaa3/?p=8U_QmlJeZP1fqeTHSqJPSg", poster: "covers/automaser.jpg", vertical: true },
-      { title: "Mustang съемка на выезде", kind: "Вертикальное видео", rutube: "https://rutube.ru/video/private/d27ca299766af3d1edf676ed18f903a6/?p=-MjDwAvRLwQ-x4zVBXC2Rg", poster: "covers/automust.jpg", vertical: true }
+      { title: "Mercedes AMG GT Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/c72a7bf10c1c4adbd5baaa4e2a31ac06/?p=vFE1Z8UWzLKH2JMaV2jLnQ", file: "videos/autogt.mp4", poster: "covers/autoGT.jpg" },
+      { title: "Nissan Laurel C33 Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/d9f4d5f5f433a66855125411bd27d1e9/?p=6NFYmQN2G7Un1MsYlfLykQ", file: "videos/auto33.mp4", poster: "covers/auto33.jpg" },
+      { title: "Porsche 911 Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/c565d9e2bcbaf01bebca2138dd0c3494/?p=lC1mXucCwfdfXcXeDHxvQw", file: "videos/auto911.mp4", poster: "covers/auto911.jpg" },
+      { title: "Lamborghini Huracan EVO Cinematic", kind: "Cinematic", rutube: "https://rutube.ru/video/private/3f3028303f3ccd80def0831042acd683/?p=gelGB3_FAqfIliln4dZ4Ew", file: "videos/autolambo.mp4", poster: "covers/autolambo.jpg" },
+      { title: "Maserati в детейлинге", kind: "Вертикальное видео", rutube: "https://rutube.ru/video/private/f051c507a5a2af7183e425e5328cfaa3/?p=8U_QmlJeZP1fqeTHSqJPSg", file: "videos/automaser.mp4", poster: "covers/automaser.jpg", vertical: true },
+      { title: "Mustang съемка на выезде", kind: "Вертикальное видео", rutube: "https://rutube.ru/video/private/d27ca299766af3d1edf676ed18f903a6/?p=-MjDwAvRLwQ-x4zVBXC2Rg", file: "videos/automust.mp4", poster: "covers/automust.jpg", vertical: true }
     ]
   },
   {
@@ -329,10 +329,10 @@ const CATEGORIES = [
     cover: "covers/cat-creative.jpg", preview: null,
     items: [
       { title: "Toyota Land Cruiser 80", kind: "Авторская работа", youtube: "tS8Crq1sJ2g", poster: "covers/yt-lc80.jpg" },
-      { title: "Встреча CARS&COFFEE", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/228a5ef4ac0e318bf333d3b1d0f49e37/?p=oO-wXWFa9MC2uuAxq_y7Dg", poster: "covers/avtor01.jpg", square: true },
-      { title: "«Жизнь сейчас»", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/6a70a962cc86fda7c127151fc969f060/?p=1M2rbDanzPUmcLISYRE20Q", poster: "covers/avtor02.jpg" },
-      { title: "BACKSTAGE съемок в ГИБДД", kind: "Backstage", rutube: "https://rutube.ru/video/private/8fd72d8c4418918bc87bda80e3a73fc1/?p=q9EEdLD6Dn0CxFaxeGg5og", poster: "covers/avtor03.jpg" },
-      { title: "«Летнее утро»", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/edd6637d396b196ff416131e4fbbf075/?p=ISZdx_QceYXj20_udpFcaw", poster: "covers/avtor04.jpg" }
+      { title: "Встреча CARS&COFFEE", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/228a5ef4ac0e318bf333d3b1d0f49e37/?p=oO-wXWFa9MC2uuAxq_y7Dg", file: "videos/avtor01.mp4", poster: "covers/avtor01.jpg", square: true },
+      { title: "«Жизнь сейчас»", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/6a70a962cc86fda7c127151fc969f060/?p=1M2rbDanzPUmcLISYRE20Q", file: "videos/avtor02.mp4", poster: "covers/avtor02.jpg" },
+      { title: "BACKSTAGE съемок в ГИБДД", kind: "Backstage", rutube: "https://rutube.ru/video/private/8fd72d8c4418918bc87bda80e3a73fc1/?p=q9EEdLD6Dn0CxFaxeGg5og", file: "videos/avtor03.mp4", poster: "covers/avtor03.jpg" },
+      { title: "«Летнее утро»", kind: "Авторская работа", rutube: "https://rutube.ru/video/private/edd6637d396b196ff416131e4fbbf075/?p=ISZdx_QceYXj20_udpFcaw", file: "videos/avtor04.mp4", poster: "covers/avtor04.jpg" }
     ]
   },
   {
@@ -340,9 +340,9 @@ const CATEGORIES = [
     blurb: "Танцы и хореография на камеру: движение, ритм и пластика в кадре.",
     cover: "covers/cat-dance.jpg", preview: null,
     items: [
-      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 1", rutube: "https://rutube.ru/video/private/81b6bb63b2f81bcf5b4f17e9767877d4/?p=p2gnNYKk872I3wx0iIvKsg", poster: "covers/choreo2.jpg" },
-      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 2", rutube: "https://rutube.ru/video/private/457e93c14ed92e70eb55bb82250d8802/?p=aZLsLmbOIIqZFpTR0quQaw", poster: "covers/choreo3.jpg" },
-      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 3", rutube: "https://rutube.ru/video/private/eee32514130db174bceb5730f18bba39/?p=9oUV8scQMdMWSO-XXwR2tw", poster: "covers/choreobw.jpg" }
+      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 1", rutube: "https://rutube.ru/video/private/81b6bb63b2f81bcf5b4f17e9767877d4/?p=p2gnNYKk872I3wx0iIvKsg", file: "videos/choreo2.mp4", poster: "covers/choreo2.jpg" },
+      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 2", rutube: "https://rutube.ru/video/private/457e93c14ed92e70eb55bb82250d8802/?p=aZLsLmbOIIqZFpTR0quQaw", file: "videos/choreo3.mp4", poster: "covers/choreo3.jpg" },
+      { title: "Театр-студия современного танца «YOULA»", kind: "Видео 3", rutube: "https://rutube.ru/video/private/eee32514130db174bceb5730f18bba39/?p=9oUV8scQMdMWSO-XXwR2tw", file: "videos/choreobw.mp4", poster: "covers/choreobw.jpg" }
     ]
   },
   {
@@ -351,9 +351,9 @@ const CATEGORIES = [
     cover: "covers/cat-events.jpg", preview: null,
     items: [
       { title: "Соревнования по пейнтболу", kind: "Соревнования", rutube: "https://rutube.ru/video/private/2d0ee08d0d4135f0532e032d12bb78eb/?p=4ho-BrwHrtZLE_VA4lOf_Q", poster: "covers/eventball.jpg" },
-      { title: "Соревнования по Time-Attack", kind: "Соревнования", rutube: "https://rutube.ru/video/private/ac6d2a1d72dfde930459dd4ad3957653/?p=ZpVdWthveR1iApg3VxTT5Q", poster: "covers/eventrace.jpg" },
-      { title: "Соревнования по картингу", kind: "Видео 1", rutube: "https://rutube.ru/video/private/008ce3b9b3f0edaa4e01f229afe14c73/?p=I04cw9N1NW7bdEdQDNw99A", poster: "covers/eventkart1.jpg", vertical: true },
-      { title: "Соревнования по картингу", kind: "Видео 2", rutube: "https://rutube.ru/video/private/e3a60d846064a732ca2ef1ce9481026f/?p=aef2MrkuGYOnDy2SjnGA_g", poster: "covers/eventkart2.jpg", vertical: true }
+      { title: "Соревнования по Time-Attack", kind: "Соревнования", rutube: "https://rutube.ru/video/private/ac6d2a1d72dfde930459dd4ad3957653/?p=ZpVdWthveR1iApg3VxTT5Q", file: "videos/eventrace.mp4", poster: "covers/eventrace.jpg" },
+      { title: "Соревнования по картингу", kind: "Видео 1", rutube: "https://rutube.ru/video/private/008ce3b9b3f0edaa4e01f229afe14c73/?p=I04cw9N1NW7bdEdQDNw99A", file: "videos/eventkart1.mp4", poster: "covers/eventkart1.jpg", vertical: true },
+      { title: "Соревнования по картингу", kind: "Видео 2", rutube: "https://rutube.ru/video/private/e3a60d846064a732ca2ef1ce9481026f/?p=aef2MrkuGYOnDy2SjnGA_g", file: "videos/eventkart2.mp4", poster: "covers/eventkart2.jpg", vertical: true }
     ]
   },
   {
@@ -361,9 +361,9 @@ const CATEGORIES = [
     blurb: "Вертикальные ролики для Instagram*, TikTok и Shorts. Быстрый ритм и крючок в первые секунды.",
     cover: "covers/cat-reels.jpg", preview: null,
     items: [
-      { title: "Audi A5 Обзор", kind: "Reels", rutube: "https://rutube.ru/video/private/3942aa2fd4aea4cfb1b3c3ef0599a24b/?p=D8BsR-Tgz1OUk6A48Q0OZQ", poster: "covers/reelsprof.jpg", vertical: true },
-      { title: "Разговорный рилс", kind: "Reels", rutube: "https://rutube.ru/video/private/5c21bce3e6cdee32e5007c76acb7af31/?p=eivM6FvFTnkJtMXkN85QvA", poster: "covers/reelsexport.jpg", vertical: true },
-      { title: "Разговорный рилс, продажа авто", kind: "Reels", rutube: "https://rutube.ru/video/private/b49ec511bd43c18b0b19f7d39a5b035f/?p=fI7EC7ON8kXKBISSVTvTJQ", poster: "covers/reelssale.jpg", vertical: true }
+      { title: "Audi A5 Обзор", kind: "Reels", rutube: "https://rutube.ru/video/private/3942aa2fd4aea4cfb1b3c3ef0599a24b/?p=D8BsR-Tgz1OUk6A48Q0OZQ", file: "videos/reelsprof.mp4", poster: "covers/reelsprof.jpg", vertical: true },
+      { title: "Разговорный рилс", kind: "Reels", rutube: "https://rutube.ru/video/private/5c21bce3e6cdee32e5007c76acb7af31/?p=eivM6FvFTnkJtMXkN85QvA", file: "videos/reelsexport.mp4", poster: "covers/reelsexport.jpg", vertical: true },
+      { title: "Разговорный рилс, продажа авто", kind: "Reels", rutube: "https://rutube.ru/video/private/b49ec511bd43c18b0b19f7d39a5b035f/?p=fI7EC7ON8kXKBISSVTvTJQ", file: "videos/reelssale.mp4", poster: "covers/reelssale.jpg", vertical: true }
     ]
   },
   {
@@ -443,7 +443,7 @@ function renderHome() {
   $("#clinks").innerHTML = SITE.contacts.map(c => `<a href="${esc(c.href)}"><span class="l">${esc(c.label)}</span><span class="v">${esc(c.text)}</span></a>`).join("");
 
   const R = SITE.showreel;
-  $("#reelBtn").innerHTML = coverHTML({ cover: R.poster, preview: R.file, tone: "linear-gradient(135deg,#d6d6d2,#b4b4ae)" },
+  $("#reelBtn").innerHTML = coverHTML({ cover: R.poster, tone: "linear-gradient(135deg,#d6d6d2,#b4b4ae)" },
     { label: "Шоурил 16:9", tl: "16:9", bl: "REEL", extra: '<span class="play" aria-hidden="true">▶</span>' });
   $("#reelTitle").textContent = R.title;
   $("#reelMeta").textContent = R.meta || "";
@@ -513,8 +513,11 @@ function openPlayer(c, it, trigger) {
   const stage = $("#stage"), links = $("#mLinks");
   stage.className = "stage" + ((it.vertical || c.vertical) ? " vertical" : "") + (it.square ? " square" : "");
   links.innerHTML = "";
+  const rutubeFrame = () => `<iframe src="${esc(rutubeSrc(it.rutube))}" title="${esc(it.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>`;
   if (it.file) {
     stage.innerHTML = `<video controls playsinline autoplay preload="metadata" ${it.poster ? `poster="${esc(it.poster)}"` : ""} src="${esc(it.file)}"></video>`;
+    const vid = stage.querySelector("video");
+    if (vid && it.rutube && rutubeSrc(it.rutube)) vid.addEventListener("error", () => { stage.innerHTML = rutubeFrame(); }, { once: true });
   } else if ((it.rutube && rutubeSrc(it.rutube)) || it.embed) {
     const src = it.embed || rutubeSrc(it.rutube);
     stage.innerHTML = `<iframe src="${esc(src)}" title="${esc(it.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen></iframe>`;
